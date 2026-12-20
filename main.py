@@ -1,3 +1,4 @@
+import asyncio
 import pygame
 import random
 import math
@@ -380,7 +381,7 @@ def desenhar_vitoria(tela, jogo, fonte_texto, fonte_media, ticks):
         tela.blit(p, p.get_rect(center=(LARGURA // 2, 380)))
 
 # ============================== Main ===================================
-def main():
+async def main():
     pygame.init()
     tela = pygame.display.set_mode((LARGURA, ALTURA))
     pygame.display.set_caption("CLICK FÍSICA")
@@ -472,8 +473,9 @@ def main():
             desenhar_vitoria(tela, jogo, fonte_texto, fonte_media, ticks)
 
         pygame.display.flip()
+        await asyncio.sleep(0)
 
     pygame.quit()
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
